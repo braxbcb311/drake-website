@@ -1,0 +1,987 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Drake — The 6 God</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="A fan-made, polished one-page site celebrating Drake: albums, highlights, timeline, photos, and listening links."
+    />
+    <style>
+      :root {
+        --bg: #070707;
+        --bg2: #0f0f0f;
+        --card: rgba(255, 255, 255, 0.06);
+        --card2: rgba(255, 255, 255, 0.08);
+        --border: rgba(255, 255, 255, 0.12);
+
+        --text: rgba(255, 255, 255, 0.86);
+        --muted: rgba(255, 255, 255, 0.62);
+        --soft: rgba(255, 255, 255, 0.14);
+
+        --gold: #d4af37;
+        --gold2: #a98b2f;
+
+        --shadow: 0 14px 36px rgba(0, 0, 0, 0.55);
+        --radius: 16px;
+
+        --max: 1100px;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto,
+          Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+        color: var(--text);
+        background: radial-gradient(
+            1200px 800px at 20% -20%,
+            rgba(212, 175, 55, 0.14),
+            transparent 60%
+          ),
+          radial-gradient(
+            1000px 700px at 110% 10%,
+            rgba(212, 175, 55, 0.10),
+            transparent 55%
+          ),
+          linear-gradient(180deg, var(--bg), var(--bg2));
+      }
+
+      a {
+        color: var(--gold);
+        text-decoration: none;
+      }
+
+      a:hover {
+        text-decoration: underline;
+        text-underline-offset: 4px;
+      }
+
+      /* Accessibility */
+      .skip-link {
+        position: absolute;
+        left: -9999px;
+        top: 12px;
+        background: #000;
+        border: 1px solid var(--border);
+        color: #fff;
+        padding: 10px 12px;
+        border-radius: 10px;
+        z-index: 9999;
+      }
+      .skip-link:focus {
+        left: 12px;
+      }
+      :focus-visible {
+        outline: 2px solid var(--gold);
+        outline-offset: 3px;
+        border-radius: 10px;
+      }
+
+      /* Header / Nav */
+      header {
+        position: sticky;
+        top: 0;
+        z-index: 50;
+        backdrop-filter: blur(12px);
+        background: rgba(7, 7, 7, 0.65);
+        border-bottom: 1px solid var(--border);
+      }
+
+      .nav-wrap {
+        max-width: var(--max);
+        margin: 0 auto;
+        padding: 14px 14px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px;
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        min-width: 220px;
+      }
+
+      .brand-badge {
+        width: 36px;
+        height: 36px;
+        border-radius: 12px;
+        border: 1px solid var(--border);
+        background: linear-gradient(135deg, rgba(212, 175, 55, 0.26), rgba(255,255,255,0.04));
+        box-shadow: 0 10px 22px rgba(0, 0, 0, 0.35);
+      }
+
+      .brand-title {
+        line-height: 1.1;
+      }
+
+      .brand-title strong {
+        display: block;
+        font-family: Georgia, "Times New Roman", Times, serif;
+        letter-spacing: 1.2px;
+        color: var(--gold);
+        font-size: 1.05rem;
+      }
+
+      .brand-title span {
+        display: block;
+        font-size: 0.85rem;
+        color: var(--muted);
+      }
+
+      nav {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+      }
+
+      nav a {
+        font-size: 0.92rem;
+        padding: 8px 10px;
+        border-radius: 999px;
+        border: 1px solid transparent;
+        color: rgba(255, 255, 255, 0.80);
+      }
+
+      nav a:hover {
+        border-color: var(--border);
+        text-decoration: none;
+        color: #fff;
+      }
+
+      nav a.active {
+        border-color: rgba(212, 175, 55, 0.45);
+        background: rgba(212, 175, 55, 0.10);
+        color: #fff;
+      }
+
+      /* Layout container */
+      .container {
+        max-width: var(--max);
+        margin: 0 auto;
+        padding: 24px 14px 50px;
+      }
+
+      /* Hero */
+      .hero {
+        margin-top: 18px;
+        display: grid;
+        grid-template-columns: 1.25fr 0.95fr;
+        gap: 22px;
+        align-items: center;
+      }
+
+      .hero-card {
+        border: 1px solid var(--border);
+        background: rgba(255, 255, 255, 0.03);
+        border-radius: var(--radius);
+        box-shadow: var(--shadow);
+        overflow: hidden;
+      }
+
+      .hero-inner {
+        padding: 18px 18px 16px;
+      }
+
+      .kicker {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 6px 10px;
+        border-radius: 999px;
+        border: 1px solid var(--border);
+        color: var(--muted);
+        font-size: 0.85rem;
+        background: rgba(255, 255, 255, 0.02);
+      }
+
+      .kicker-dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 99px;
+        background: var(--gold);
+        box-shadow: 0 0 0 4px rgba(212, 175, 55, 0.16);
+      }
+
+      h1 {
+        margin: 12px 0 6px;
+        font-size: clamp(2rem, 4.2vw, 2.8rem);
+        letter-spacing: -0.02em;
+        font-family: Georgia, "Times New Roman", Times, serif;
+        color: rgba(255, 255, 255, 0.92);
+      }
+
+      .subtitle {
+        margin: 0;
+        color: var(--muted);
+        letter-spacing: 0.10em;
+        text-transform: uppercase;
+        font-size: 0.82rem;
+      }
+
+      .lead {
+        margin: 12px 0 10px;
+        line-height: 1.7;
+        color: rgba(255, 255, 255, 0.84);
+      }
+
+      .hero-actions {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+        margin-top: 12px;
+      }
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        padding: 10px 12px;
+        border-radius: 12px;
+        border: 1px solid var(--border);
+        background: rgba(255, 255, 255, 0.03);
+        color: #fff;
+        font-size: 0.92rem;
+        text-decoration: none;
+        transition: transform 0.12s ease, background 0.12s ease, border-color 0.12s ease;
+      }
+
+      .btn:hover {
+        text-decoration: none;
+        transform: translateY(-1px);
+        background: rgba(255, 255, 255, 0.05);
+        border-color: rgba(212, 175, 55, 0.45);
+      }
+
+      .btn.primary {
+        border-color: rgba(212, 175, 55, 0.55);
+        background: rgba(212, 175, 55, 0.12);
+      }
+
+      .hero-img {
+        width: 100%;
+        height: 100%;
+        min-height: 320px;
+        object-fit: cover;
+        display: block;
+        border-radius: var(--radius);
+        border: 1px solid var(--border);
+        box-shadow: var(--shadow);
+      }
+
+      /* Sections */
+      section {
+        margin-top: 42px;
+      }
+
+      .section-title {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 14px;
+        margin-bottom: 12px;
+      }
+
+      .section-title h2 {
+        margin: 0;
+        font-size: 1.35rem;
+        letter-spacing: -0.01em;
+        font-family: Georgia, "Times New Roman", Times, serif;
+        color: rgba(255, 255, 255, 0.90);
+      }
+
+      .section-title p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 0.92rem;
+      }
+
+      .grid {
+        display: grid;
+        gap: 14px;
+      }
+
+      .grid.cols-3 {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      .grid.cols-2 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .card {
+        border: 1px solid var(--border);
+        background: var(--card);
+        border-radius: var(--radius);
+        padding: 14px;
+        box-shadow: 0 10px 26px rgba(0, 0, 0, 0.30);
+      }
+
+      .card.soft {
+        background: rgba(255, 255, 255, 0.04);
+      }
+
+      .muted {
+        color: var(--muted);
+      }
+
+      /* Highlight stats */
+      .stat {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+
+      .stat .label {
+        font-size: 0.85rem;
+        color: var(--muted);
+      }
+
+      .stat .value {
+        font-size: 1.25rem;
+        color: rgba(255, 255, 255, 0.92);
+        font-weight: 650;
+      }
+
+      .pill {
+        display: inline-flex;
+        align-items: center;
+        padding: 6px 10px;
+        border-radius: 999px;
+        border: 1px solid rgba(212, 175, 55, 0.45);
+        background: rgba(212, 175, 55, 0.10);
+        color: rgba(255, 255, 255, 0.92);
+        font-size: 0.85rem;
+        width: fit-content;
+      }
+
+      /* Albums */
+      .album {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: 10px;
+        align-items: start;
+      }
+
+      .album strong {
+        display: block;
+        font-size: 1rem;
+      }
+
+      .album .meta {
+        font-size: 0.9rem;
+        color: var(--muted);
+        margin-top: 3px;
+      }
+
+      .album .tag {
+        font-size: 0.8rem;
+        color: var(--gold);
+        border: 1px solid rgba(212, 175, 55, 0.55);
+        padding: 3px 9px;
+        border-radius: 999px;
+        background: rgba(212, 175, 55, 0.08);
+        white-space: nowrap;
+        height: fit-content;
+      }
+
+      /* Timeline */
+      .timeline {
+        display: grid;
+        gap: 10px;
+      }
+
+      .tl-item {
+        display: grid;
+        grid-template-columns: 140px 1fr;
+        gap: 12px;
+        padding: 12px;
+        border-radius: 14px;
+        border: 1px solid var(--border);
+        background: rgba(255, 255, 255, 0.03);
+      }
+
+      .tl-year {
+        color: var(--gold);
+        font-weight: 700;
+        letter-spacing: 0.02em;
+      }
+
+      .tl-body strong {
+        display: block;
+        margin-bottom: 4px;
+      }
+
+      /* Gallery */
+      .gallery {
+        display: grid;
+        gap: 14px;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      figure {
+        margin: 0;
+      }
+
+      .photo {
+        overflow: hidden;
+        border-radius: var(--radius);
+        border: 1px solid var(--border);
+        background: rgba(255, 255, 255, 0.03);
+        box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35);
+      }
+
+      .photo img {
+        width: 100%;
+        height: 220px;
+        object-fit: cover;
+        display: block;
+        transform: scale(1.02);
+        transition: transform 0.18s ease;
+      }
+
+      .photo:hover img {
+        transform: scale(1.06);
+      }
+
+      figcaption {
+        padding: 10px 12px 12px;
+        color: var(--muted);
+        font-size: 0.9rem;
+      }
+
+      /* Quote */
+      .quote {
+        position: relative;
+        border-left: 3px solid var(--gold);
+        background: rgba(255, 255, 255, 0.03);
+        padding: 12px 14px;
+        border-radius: 12px;
+        margin-top: 10px;
+        color: rgba(255, 255, 255, 0.86);
+        line-height: 1.7;
+      }
+
+      .quote:before {
+        content: "“";
+        position: absolute;
+        left: 10px;
+        top: -14px;
+        font-size: 2.2rem;
+        color: rgba(212, 175, 55, 0.55);
+        font-family: Georgia, "Times New Roman", Times, serif;
+      }
+
+      /* Spotify embed */
+      .embed {
+        border-radius: var(--radius);
+        overflow: hidden;
+        border: 1px solid var(--border);
+        box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35);
+      }
+
+      /* Footer */
+      footer {
+        margin-top: 52px;
+        border-top: 1px solid var(--border);
+        padding: 18px 14px 24px;
+        color: var(--muted);
+        text-align: center;
+        background: rgba(0, 0, 0, 0.22);
+      }
+
+      /* Back-to-top button */
+      .to-top {
+        position: fixed;
+        right: 14px;
+        bottom: 14px;
+        border-radius: 999px;
+        padding: 10px 12px;
+        border: 1px solid var(--border);
+        background: rgba(0, 0, 0, 0.55);
+        color: #fff;
+        cursor: pointer;
+        display: none;
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.4);
+      }
+      .to-top:hover {
+        border-color: rgba(212, 175, 55, 0.45);
+      }
+
+      /* Responsive */
+      @media (max-width: 920px) {
+        .hero {
+          grid-template-columns: 1fr;
+        }
+        .hero-img {
+          min-height: 260px;
+        }
+        .grid.cols-3 {
+          grid-template-columns: 1fr;
+        }
+        .grid.cols-2 {
+          grid-template-columns: 1fr;
+        }
+        .gallery {
+          grid-template-columns: 1fr;
+        }
+        .tl-item {
+          grid-template-columns: 1fr;
+        }
+        .brand {
+          min-width: unset;
+        }
+      }
+
+      /* Reduce motion preference */
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+        .btn,
+        .photo img {
+          transition: none;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header>
+      <div class="nav-wrap">
+        <div class="brand" aria-label="Site brand">
+          <div class="brand-badge" aria-hidden="true"></div>
+          <div class="brand-title">
+            <strong>DRAKE • 6 GOD</strong>
+            <span>Fan-made mini site</span>
+          </div>
+        </div>
+
+        <nav aria-label="Primary navigation">
+          <a href="#albums">Albums</a>
+          <a href="#highlights">Highlights</a>
+          <a href="#timeline">Timeline</a>
+          <a href="#gallery">Photos</a>
+          <a href="#listen">Listen</a>
+          <a href="#facts">Facts</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main" class="container">
+      <!-- HERO -->
+      <div class="hero">
+        <div class="hero-card">
+          <div class="hero-inner">
+            <div class="kicker">
+              <span class="kicker-dot" aria-hidden="true"></span>
+              Toronto • Rap / R&amp;B • OVO Sound
+            </div>
+
+            <h1>Aubrey Drake Graham</h1>
+            <p class="subtitle">Rapper • Singer • Hitmaker • Culture Icon</p>
+
+            <p class="lead">
+              From <strong>Degrassi</strong> to global superstardom, Drake helped
+              shape the modern sound of hip-hop and R&amp;B—blending melody,
+              introspection, and mainstream energy into a style the world copied.
+            </p>
+
+            <div class="hero-actions">
+              <a
+                class="btn primary"
+                href="https://open.spotify.com/artist/3TVXtAsR1Inumwj472S9r4"
+                target="_blank"
+                rel="noopener noreferrer"
+                >Spotify Artist</a
+              >
+              <a
+                class="btn"
+                href="https://www.drake-official.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                >Official Site</a
+              >
+              <a class="btn" href="#albums">Explore the page ↓</a>
+            </div>
+
+            <div class="quote" aria-label="Quote">
+              Started from the bottom, now we here — a line that became bigger
+              than a lyric: a meme, a mindset, and a summary of Drake’s rise.
+            </div>
+          </div>
+        </div>
+
+        <img
+          class="hero-img"
+          src="https://preview.redd.it/the-evolution-of-drake-v0-wxh97jry2vv91.jpg?width=736&format=pjpg&auto=webp&s=3fb5d07a5cd4e07bcfca1dae05e39acde14eff8a"
+          alt="Collage showing Drake across multiple eras"
+          loading="lazy"
+        />
+      </div>
+
+      <!-- ALBUMS -->
+      <section id="albums">
+        <div class="section-title">
+          <h2>Essential Albums</h2>
+          <p>Quick picks that define different eras.</p>
+        </div>
+
+        <div class="grid cols-3">
+          <div class="card">
+            <div class="album">
+              <div>
+                <strong>Take Care</strong>
+                <div class="meta">2011 • mood + melody</div>
+              </div>
+              <div class="tag">Classic</div>
+            </div>
+            <p class="muted" style="margin: 10px 0 0; line-height: 1.6">
+              A defining album for the “late-night” sound—emotional, atmospheric,
+              and super influential.
+            </p>
+          </div>
+
+          <div class="card">
+            <div class="album">
+              <div>
+                <strong>Nothing Was the Same</strong>
+                <div class="meta">2013 • confidence era</div>
+              </div>
+              <div class="tag">Fan Favorite</div>
+            </div>
+            <p class="muted" style="margin: 10px 0 0; line-height: 1.6">
+              Polished, bold, and focused. A lot of people call this peak Drake
+              for pure “album vibe.”
+            </p>
+          </div>
+
+          <div class="card">
+            <div class="album">
+              <div>
+                <strong>Views</strong>
+                <div class="meta">2016 • the “6” goes global</div>
+              </div>
+              <div class="tag">Era-Defining</div>
+            </div>
+            <p class="muted" style="margin: 10px 0 0; line-height: 1.6">
+              Massive hits, Toronto identity, and a sound that ruled playlists for years.
+            </p>
+          </div>
+
+          <div class="card soft">
+            <div class="album">
+              <div>
+                <strong>Scorpion</strong>
+                <div class="meta">2018 • double album</div>
+              </div>
+              <div class="tag">Big Moment</div>
+            </div>
+            <p class="muted" style="margin: 10px 0 0; line-height: 1.6">
+              Huge streaming era project—rap side + singing side—built for replay.
+            </p>
+          </div>
+
+          <div class="card soft">
+            <div class="album">
+              <div>
+                <strong>Certified Lover Boy</strong>
+                <div class="meta">2021 • chart takeover</div>
+              </div>
+              <div class="tag">Hits</div>
+            </div>
+            <p class="muted" style="margin: 10px 0 0; line-height: 1.6">
+              High-energy tracks + features, designed for the moment and the memes.
+            </p>
+          </div>
+
+          <div class="card soft">
+            <div class="album">
+              <div>
+                <strong>Her Loss</strong>
+                <div class="meta">2022 • collab project</div>
+              </div>
+              <div class="tag">Collab</div>
+            </div>
+            <p class="muted" style="margin: 10px 0 0; line-height: 1.6">
+              A sharper, more playful vibe—great for people who want modern Drake energy.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- HIGHLIGHTS -->
+      <section id="highlights">
+        <div class="section-title">
+          <h2>Highlights</h2>
+          <p>Fast facts + what he’s known for.</p>
+        </div>
+
+        <div class="grid cols-3">
+          <div class="card">
+            <div class="stat">
+              <div class="label">Signature style</div>
+              <div class="value">Melodic hooks + introspective bars</div>
+            </div>
+            <div class="pill" style="margin-top: 10px">Rap × R&amp;B blend</div>
+          </div>
+
+          <div class="card">
+            <div class="stat">
+              <div class="label">Brand / label</div>
+              <div class="value">OVO Sound</div>
+            </div>
+            <p class="muted" style="margin: 10px 0 0; line-height: 1.6">
+              More than music—OVO turned into a cultural brand tied to Toronto.
+            </p>
+          </div>
+
+          <div class="card">
+            <div class="stat">
+              <div class="label">Before rap</div>
+              <div class="value"><em>Degrassi: The Next Generation</em></div>
+            </div>
+            <p class="muted" style="margin: 10px 0 0; line-height: 1.6">
+              One of the most famous “actor → rapper” glow-ups ever.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- TIMELINE -->
+      <section id="timeline">
+        <div class="section-title">
+          <h2>Timeline</h2>
+          <p>A simple “big moments” overview.</p>
+        </div>
+
+        <div class="timeline">
+          <div class="tl-item">
+            <div class="tl-year">2000s</div>
+            <div class="tl-body">
+              <strong>Acting + early music grind</strong>
+              <div class="muted" style="line-height: 1.6">
+                Early visibility from TV, then a steady rise through mixtapes and features.
+              </div>
+            </div>
+          </div>
+
+          <div class="tl-item">
+            <div class="tl-year">2011</div>
+            <div class="tl-body">
+              <strong><em>Take Care</em> becomes a defining sound</strong>
+              <div class="muted" style="line-height: 1.6">
+                Emotional + atmospheric. Helped lock in the “Drake late-night” blueprint.
+              </div>
+            </div>
+          </div>
+
+          <div class="tl-item">
+            <div class="tl-year">2016</div>
+            <div class="tl-body">
+              <strong><em>Views</em> + the “6” era</strong>
+              <div class="muted" style="line-height: 1.6">
+                Toronto identity becomes mainstream — a huge pop culture moment.
+              </div>
+            </div>
+          </div>
+
+          <div class="tl-item">
+            <div class="tl-year">2018+</div>
+            <div class="tl-body">
+              <strong>Streaming dominance</strong>
+              <div class="muted" style="line-height: 1.6">
+                Projects designed for replay, with big singles that live on playlists.
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- GALLERY -->
+      <section id="gallery">
+        <div class="section-title">
+          <h2>Photo Gallery</h2>
+          <p>Three clean cards with captions.</p>
+        </div>
+
+        <div class="gallery">
+          <figure class="photo">
+            <img
+              src="https://preview.redd.it/the-evolution-of-drake-v0-wxh97jry2vv91.jpg?width=736&format=pjpg&auto=webp&s=3fb5d07a5cd4e07bcfca1dae05e39acde14eff8a"
+              alt="Collage showing Drake through multiple eras"
+              loading="lazy"
+            />
+            <figcaption>Multiple eras — the evolution from early days to global icon.</figcaption>
+          </figure>
+
+          <figure class="photo">
+            <img
+              src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRPRe05b-7ElyXcgDeI3kOzX0S7z-ySzDDEjQ&s"
+              alt="Drake performing on stage"
+              loading="lazy"
+            />
+            <figcaption>Performance energy — built for big crowds and big moments.</figcaption>
+          </figure>
+
+          <figure class="photo">
+            <img
+              src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQQnxGrCKLYKojF4u58VpO3scSs5J6J6fk5Jg&s"
+              alt="Portrait shot of Drake"
+              loading="lazy"
+            />
+            <figcaption>Icon look — clean, recognizable, and instantly “Drake.”</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- LISTEN -->
+      <section id="listen">
+        <div class="section-title">
+          <h2>Listen</h2>
+          <p>Embedded player + quick links.</p>
+        </div>
+
+        <div class="grid cols-2">
+          <div class="card">
+            <p class="muted" style="margin-top: 0; line-height: 1.7">
+              Want the easiest way to explore? Start with his Spotify artist page,
+              then bounce between albums depending on what vibe you want.
+            </p>
+            <div class="hero-actions">
+              <a
+                class="btn primary"
+                href="https://open.spotify.com/artist/3TVXtAsR1Inumwj472S9r4"
+                target="_blank"
+                rel="noopener noreferrer"
+                >Open on Spotify</a
+              >
+              <a
+                class="btn"
+                href="https://www.drake-official.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                >Official website</a
+              >
+            </div>
+          </div>
+
+          <div class="embed" aria-label="Spotify embed">
+            <iframe
+              style="border: 0; width: 100%; height: 352px"
+              src="https://open.spotify.com/embed/artist/3TVXtAsR1Inumwj472S9r4?utm_source=generator"
+              allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+              loading="lazy"
+              title="Spotify player"
+            ></iframe>
+          </div>
+        </div>
+      </section>
+
+      <!-- FACTS -->
+      <section id="facts">
+        <div class="section-title">
+          <h2>Quick Facts</h2>
+          <p>Simple and clean summary.</p>
+        </div>
+
+        <div class="grid cols-3">
+          <div class="card">
+            <strong>Full name</strong>
+            <p class="muted" style="margin: 8px 0 0">Aubrey Drake Graham</p>
+          </div>
+
+          <div class="card">
+            <strong>Born</strong>
+            <p class="muted" style="margin: 8px 0 0">October 24, 1986</p>
+          </div>
+
+          <div class="card">
+            <strong>Hometown</strong>
+            <p class="muted" style="margin: 8px 0 0">Toronto, Ontario, Canada</p>
+          </div>
+
+          <div class="card soft">
+            <strong>Known for</strong>
+            <p class="muted" style="margin: 8px 0 0; line-height: 1.6">
+              Melodic hooks, emotional writing, and making the “Toronto sound” global.
+            </p>
+          </div>
+
+          <div class="card soft">
+            <strong>Why people replay his music</strong>
+            <p class="muted" style="margin: 8px 0 0; line-height: 1.6">
+              It fits both moods: hype moments and late-night reflection.
+            </p>
+          </div>
+
+          <div class="card soft">
+            <strong>Note</strong>
+            <p class="muted" style="margin: 8px 0 0; line-height: 1.6">
+              This is a fan-made page (for a class / project vibe), not an official site.
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div>Fan-made page dedicated to Drake — “The 6 God”.</div>
+      <div style="margin-top: 6px">
+        Built as a clean one-page site for easy GitHub Pages hosting.
+      </div>
+    </footer>
+
+    <button class="to-top" id="toTop" aria-label="Back to top">↑</button>
+
+    <script>
+      // Back-to-top button
+      const toTop = document.getElementById("toTop");
+      window.addEventListener("scroll", () => {
+        toTop.style.display = window.scrollY > 600 ? "inline-flex" : "none";
+      });
+      toTop.addEventListener("click", () =>
+        window.scrollTo({ top: 0, behavior: "smooth" })
+      );
+
+      // Active nav link highlighting
+      const links = Array.from(document.querySelectorAll("nav a"));
+      const sections = links
+        .map((a) => document.querySelector(a.getAttribute("href")))
+        .filter(Boolean);
+
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              links.forEach((a) => a.classList.remove("active"));
+              const active = links.find(
+                (a) => a.getAttribute("href") === "#" + entry.target.id
+              );
+              if (active) active.classList.add("active");
+            }
+          });
+        },
+        { rootMargin: "-35% 0px -55% 0px", threshold: 0.01 }
+      );
+
+      sections.forEach((sec) => observer.observe(sec));
+    </script>
+  </body>
+</html>
